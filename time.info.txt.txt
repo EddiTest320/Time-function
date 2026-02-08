@@ -1,0 +1,45 @@
+import time
+
+# Получаем текущее время
+current_time = time.localtime()
+
+print("=== Текущее время полностью ===")
+print(f"time.localtime() = {current_time}")
+print(f"time.ctime() = '{time.ctime()}'")
+print()
+
+print("=== Разные форматы вывода ===")
+print()
+
+# 1. Только время (часы:минуты:секунды)
+time_only = time.strftime("%H:%M:%S")
+print(f"1. Только время: {time_only}")
+print(f"   Альтернативно: {current_time.tm_hour}:{current_time.tm_min}:{current_time.tm_sec}")
+print()
+
+# 2. Только минуты
+minutes_only = time.strftime("%M")
+print(f"2. Только минуты: {minutes_only}")
+print(f"   Альтернативно: {current_time.tm_min}")
+print()
+
+# 3. Только дата (день.месяц.год)
+date_only = time.strftime("%d.%m.%Y")
+print(f"3. Только дата: {date_only}")
+print(f"   Альтернативно: {current_time.tm_mday}.{current_time.tm_mon}.{current_time.tm_year}")
+print()
+
+# 4. Только месяц
+month_only = time.strftime("%m")
+month_name = time.strftime("%B")
+print(f"4. Только месяц (число): {month_only}")
+print(f"   Название месяца: {month_name}")
+print(f"   Альтернативно: {current_time.tm_mon}")
+print()
+
+print("=== Дополнительные форматы ===")
+print(f"Только год: {time.strftime('%Y')}")
+print(f"Только день недели: {time.strftime('%A')}")
+print(f"Только день месяца: {time.strftime('%d')}")
+print(f"Только час: {time.strftime('%H')}")
+print(f"Только секунды: {time.strftime('%S')}")
